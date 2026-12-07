@@ -1,0 +1,35 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "attendance", "fieldPath": "date", "indexes": [{ "order": "ASCENDING", "queryScope": "COLLECTION" }] },
+    { "collectionGroup": "attendance", "fieldPath": "month", "indexes": [{ "order": "ASCENDING", "queryScope": "COLLECTION" }] },
+    { "collectionGroup": "attendance", "fieldPath": "studentId", "indexes": [{ "order": "ASCENDING", "queryScope": "COLLECTION" }] },
+    { "collectionGroup": "attendance", "fieldPath": "studentName", "indexes": [] },
+    { "collectionGroup": "attendance", "fieldPath": "className", "indexes": [] },
+    { "collectionGroup": "attendance", "fieldPath": "status", "indexes": [] },
+    { "collectionGroup": "attendance", "fieldPath": "method", "indexes": [] },
+    { "collectionGroup": "attendance", "fieldPath": "checkInAt", "indexes": [] },
+    { "collectionGroup": "attendance", "fieldPath": "checkOutAt", "indexes": [] },
+    { "collectionGroup": "attendance", "fieldPath": "serverTime", "indexes": [] },
+    { "collectionGroup": "attendance", "fieldPath": "note", "indexes": [] },
+
+    { "collectionGroup": "attendanceDays", "fieldPath": "month", "indexes": [{ "order": "ASCENDING", "queryScope": "COLLECTION" }] },
+    { "collectionGroup": "attendanceDays", "fieldPath": "date", "indexes": [] },
+
+    { "collectionGroup": "students", "fieldPath": "active", "indexes": [{ "order": "ASCENDING", "queryScope": "COLLECTION" }] },
+    { "collectionGroup": "students", "fieldPath": "name", "indexes": [] },
+    { "collectionGroup": "students", "fieldPath": "className", "indexes": [] },
+    { "collectionGroup": "students", "fieldPath": "angkatan", "indexes": [] },
+    { "collectionGroup": "students", "fieldPath": "gender", "indexes": [] },
+    { "collectionGroup": "students", "fieldPath": "birthDate", "indexes": [] },
+    { "collectionGroup": "students", "fieldPath": "phone", "indexes": [] },
+    { "collectionGroup": "students", "fieldPath": "guardianEmails", "indexes": [] },
+    { "collectionGroup": "students", "fieldPath": "studentEmail", "indexes": [] },
+    { "collectionGroup": "students", "fieldPath": "cardUid", "indexes": [] },
+
+    { "collectionGroup": "cardIndex", "fieldPath": "studentId", "indexes": [] },
+    { "collectionGroup": "cardIndex", "fieldPath": "name", "indexes": [] },
+    { "collectionGroup": "cardIndex", "fieldPath": "className", "indexes": [] },
+    { "collectionGroup": "cardIndex", "fieldPath": "active", "indexes": [] }
+  ]
+}

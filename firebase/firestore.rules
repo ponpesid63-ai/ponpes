@@ -1,0 +1,117 @@
+rules_version = '2';
+
+// Tempel isi berkas ini di Firebase Console -> Firestore Database -> Rules -> Publish.
+// Peran disimpan di dokumen staff/{uid}: { role: "admin" } atau { role: "kiosk" }.
+// Dokumen pertama dibuat manual lewat Console (lihat docs/PANDUAN_ABSENSI_NFC.md).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function staffRole() {
+      return get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.role;
+    }
+
+    function hasStaffDoc() {
+      return signedIn() && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return hasStaffDoc() && staffRole() == 'admin';
+    }
+
+    function isKiosk() {
+      return hasStaffDoc() && staffRole() == 'kiosk';
+    }
+
+    // Siswa/wali masuk dengan akun anonim + dokumen portalSessions/{uid} berisi NIS (kata sandi) dan nama yang dipilih.
+    // Dokumen itu hanya bisa dibuat bila siswa dengan NIS tersebut ada, aktif, dan namanya sama dengan nama yang dipilih.
+    function studentDoc(nis) {
+      return get(/databases/$(database)/documents/students/$(nis)).data;
+    }
+    function sessionNis() {
+      return get(/databases/$(database)/documents/portalSessions/$(request.auth.uid)).data.nis;
+    }
+    function isStudentOf(nis) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/portalSessions/$(request.auth.uid))
+        && sessionNis() == nis;
+    }
+
+    match /portalSessions/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && request.resource.data.keys().hasOnly(['nis', 'name'])
+        && request.resource.data.nis is string
+        && request.resource.data.name is string
+        && studentDoc(request.resource.data.nis).name == request.resource.data.name
+        && studentDoc(request.resource.data.nis).active == true;
+    }
+
+    // Daftar nama + kelas siswa aktif (tanpa NIS) untuk pilihan nama di halaman login portal.
+    match /directory/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /staff/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    match /settings/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /students/{nis} {
+      allow read: if isAdmin() || isStudentOf(nis);
+      allow write: if isAdmin();
+    }
+
+    // Peta UID kartu -> siswa. Perangkat gerbang (kiosk) hanya perlu membaca ini.
+    match /cardIndex/{uid} {
+      allow read: if isAdmin() || isKiosk();
+      allow write: if isAdmin();
+    }
+
+    // Penanda hari yang ada absensinya (id = tanggal). Dipakai portal agar hari tanpa data tidak jadi alpa.
+    match /attendanceDays/{day} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+      allow create, update: if isKiosk()
+        && request.resource.data.keys().hasOnly(['date', 'month'])
+        && request.resource.data.date == day
+        && request.resource.data.month == day[0:7];
+    }
+
+    match /attendance/{recId} {
+      allow get: if isAdmin() || isKiosk() || isStudentOf(resource.data.studentId);
+      allow list: if isAdmin() || isStudentOf(resource.data.studentId);
+      allow write: if isAdmin();
+
+      allow create: if isKiosk()
+        && request.resource.data.keys().hasOnly(
+             ['date', 'month', 'studentId', 'studentName', 'className', 'status', 'method',
+              'checkInAt', 'checkOutAt', 'serverTime', 'note'])
+        && request.resource.data.method == 'nfc'
+        && request.resource.data.status in ['hadir', 'terlambat']
+        && request.resource.data.checkOutAt == null
+        && request.resource.data.checkInAt is timestamp
+        && request.resource.data.checkInAt <= request.time + duration.value(5, 'm')
+        && request.resource.data.checkInAt + duration.value(1, 'd') >= request.time
+        && request.resource.data.serverTime == request.time
+        && recId == request.resource.data.date + '_' + request.resource.data.studentId
+        && get(/databases/$(database)/documents/students/$(request.resource.data.studentId)).data.active == true;
+
+      allow update: if isKiosk()
+        && resource.data.checkOutAt == null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['checkOutAt'])
+        && request.resource.data.checkOutAt is timestamp
+        && request.resource.data.checkOutAt <= request.time + duration.value(5, 'm');
+    }
+  }
+}

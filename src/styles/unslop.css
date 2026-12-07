@@ -1,0 +1,51 @@
+/* ============================================================
+   UNSLOP — lapisan enforcing untuk smpsainslis.my.id
+   Menghapus tampilan AI (slop): sudut pil, gradien pada permukaan,
+   serta batas berat huruf. Diimpor terakhir di main.tsx.
+   Referensi: https://github.com/heydamir/unslop (CC BY 4.0)
+   ============================================================ */
+
+/* ---------- Detail: tidak ada sudut pil ---------- */
+/* Controls 8px, kartu 12px, panel 14px. Tidak ada 999px. */
+.button,
+.nav__link,
+.icon-button,
+.chip,
+.badge,
+.skip-link,
+.admin__nav-link,
+.status,
+.standby__modes,
+.standby__mode,
+.standby__toast-tag {
+  border-radius: var(--radius-control) !important;
+}
+
+/* ---------- Detail: radius kartu 12px, bukan 22px ---------- */
+.card,
+.news-card,
+.admissions__form,
+.article__cover,
+.split__media {
+  border-radius: var(--radius-card) !important;
+}
+
+/* ---------- Warna: tidak ada gradien cuwisan di permukaan ---------- */
+.banner {
+  background: var(--forest-900) !important;
+  background-image: none !important;
+}
+.sticky-cta {
+  background: rgb(5 20 13 / 92%) !important;
+  background-image: none !important;
+}
+
+/* ---------- Copy: tidak ada huruf besar semua pada tag kecil ---------- */
+.standby__toast-tag {
+  text-transform: none !important;
+  font-weight: 500 !important;
+}
+
+/* ---------- Gerakan: tidak ada loop tanpa alasan (sudah ada prefers-reduced-motion di base.css) ---------- */
+
+/* Catatan: semua nilai spasi sudah pada grid 4px (rem: 4/8/12/16/24/32/48/72/104 px). */

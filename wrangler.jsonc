@@ -1,0 +1,10 @@
+{
+  "name": "ponpes-imk-kuripan",
+  "compatibility_date": "2026-11-19",
+  "main": "worker.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,73 @@
+:root {
+  /* Hijau pesantren: diambil dari lambang (hijau daun, hijau tua, biru gelombang, pita krem). */
+  --forest-950: #05291c;
+  --forest-900: #0a3d2a;
+  --forest-800: #0e5a3a;
+  --forest-700: #0b7a37;
+  --forest-600: #14994a;
+  --leaf-400: #7abd43;
+  --leaf-200: #cfe8b4;
+  --teal-900: #0b4a52;
+  --teal-700: #0e7a80;
+  --teal-400: #3cc2bd;
+  --gold-400: #e6b93a;
+  --gold-300: #f2d57a;
+  --paper: #fbf8ee;
+  --sand: #efe6c9;
+  --mint: #e3f1de;
+  --card: #fffdf6;
+
+  --ink: #11261c;
+  --ink-muted: #44594d;
+  --ink-placeholder: #5c6e63;
+  --line: rgb(17 38 28 / 14%);
+  --line-strong: #78907f;
+  --on-dark: #f4efdc;
+  --on-dark-muted: #bdd2c5;
+  --line-on-dark: rgb(244 239 220 / 18%);
+
+  --danger: #a62b1f;
+  --danger-bg: #fbe9e6;
+  --success: #0b7a37;
+  --success-bg: #e3f1de;
+  --warning: #7a5600;
+  --warning-bg: #fff4d1;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --radius-control: 10px;
+  --radius-card: 20px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  --container: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --header-h: 5.5rem;
+
+  --shadow-card: 0 1px 2px rgb(17 38 28 / 8%), 0 8px 24px -12px rgb(17 38 28 / 20%);
+  --shadow-pop: 0 18px 48px -12px rgb(5 41 28 / 45%);
+
+  --pattern-light: url('../assets/pattern/khatam-light.svg');
+  --pattern-dark: url('../assets/pattern/khatam-dark.svg');
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+
+  --focus-ring: var(--forest-700);
+  color-scheme: light;
+}
